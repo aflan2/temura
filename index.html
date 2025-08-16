@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Little Lemon - Table Booking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8e7;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #f4ce14;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #495e57;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #35423e;
+    }
+    .success {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Little Lemon Restaurant – Book a Table</header>
+
+  <div class="container">
+    <form id="bookingForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="date">Booking Date:</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="time">Booking Time:</label>
+      <input type="time" id="time" name="time" required>
+
+      <label for="guests">Number of Guests:</label>
+      <select id="guests" name="guests" required>
+        <option value="">Select...</option>
+        <option value="1">1 person</option>
+        <option value="2">2 people</option>
+        <option value="3">3 people</option>
+        <option value="4">4 people</option>
+        <option value="5+">5 or more</option>
+      </select>
+
+      <button type="submit">Book Now</button>
+      <div id="message" class="success"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const guests = document.getElementById('guests').value;
+
+      if (name && date && time && guests) {
+        document.getElementById('message').innerText =
+          `Thank you, ${name}! Your table for ${guests} is booked on ${date} at ${time}.`;
+        this.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
